@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+
+skills-scan/_cache/
+skills-scan/_eval_reports/
+skills-scan/_skills_scan_reports/
+skills-scan/rust-scanner/target/
+
+*.log

@@ -1,0 +1,19 @@
+interface:
+  display_name: "16YUN skills 安全审查"
+  short_description: "16YUN Skills Security Review for evidence-based secondary audit and final Markdown reporting"
+  default_prompt: "Use $yun16-skills-security-review to run the Rust scanner, review evidence-report.json, remove false positives, add missed findings, and produce the final Markdown audit report."
+compatibility:
+  canonical_format: "agent-skills"
+  adapter_targets:
+    - "openai"
+    - "codex"
+  activation:
+    mode: "manual"
+    paths: []
+  execution:
+    context: "inline"
+    shell: "bash"
+  trust:
+    source_tier: "local"
+    remote_inline_execution: "forbid"
+    remote_metadata_policy: "allow-metadata-only"
