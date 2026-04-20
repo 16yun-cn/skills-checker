@@ -74,11 +74,12 @@ Per skill, include:
 
 ## Resources
 
-- [Security Principles](../docs/skills-scan/source/references/security-principles.md)
-- [Detection Taxonomy](../docs/skills-scan/source/references/detection-taxonomy.md)
-- [Report Blueprint](../docs/skills-scan/source/references/report-blueprint.md)
-- [Report UI Contract](../docs/skills-scan/source/references/report-ui-contract.md)
-- [Solution Architecture](../docs/skills-scan/source/reports/solution-architecture.md)
+- [Developer Docs](../docs/dev/README.md)
+- [Architecture](../docs/dev/architecture.md)
+- [Scan Model](../docs/dev/scan-model.md)
+- [Report Contract](../docs/dev/report-contract.md)
+- [Eval Guide](../docs/dev/evals.md)
+- [Archived Deep Dive](../docs/archive/skills-scan-安全检查原理分析.md)
 - `scripts/scan_security_skills.py`
 - `scripts/render_security_report.py`
 - `scripts/run_skills_scan.py`
