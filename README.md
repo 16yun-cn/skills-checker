@@ -1,6 +1,6 @@
 # Skills Scan
 
-`skills-scan` audits local skill libraries and AI workbench surfaces before they are installed, enabled, or executed.
+`skills-scan` audits local skill libraries and supported AI workbench surfaces before they are installed, enabled, or executed.
 
 [中文说明](README.zh-CN.md) | [Development Docs](docs/dev/README.md)
 
@@ -45,6 +45,8 @@ Run a full real scan from the repository root:
 python3 skills-scan/scripts/run_skills_scan.py --full-scan
 ```
 
+Use `run_skills_scan.py` when you want rendered report files. The lower-level `scan_security_skills.py` entry prints JSON payload to stdout and does not write `report.html`.
+
 Validate the generated HTML report contract:
 
 ```bash
@@ -66,6 +68,8 @@ Use the HTML report as the primary artifact. It summarizes:
 - type-based analysis across scanned targets
 - per-module opinion cards and evidence trails
 - concrete findings with paths, lines, evidence kinds, and confidence
+
+The Rust evidence scanner is a separate lower-level path. It writes `evidence-report.json` and `evidence-report.md` under `skills-scan/_skills_scan_reports/`, but it does not generate HTML.
 
 ## Documentation
 

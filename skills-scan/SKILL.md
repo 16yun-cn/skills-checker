@@ -1,6 +1,6 @@
 ---
 name: skills-scan
-description: Audit local and OpenClaw skill libraries for privacy theft, credential theft, stealthy exfiltration, unsafe execution chains, deceptive instructions, and persistence behavior, then generate a visual HTML security report. Use when Codex needs to security-review one skill or a full skill library before install, enablement, or execution. Do not use for generic cleanup, usage estimation, or app-level security review outside skill packages.
+description: Audit local skill libraries and supported workbench surfaces for privacy theft, credential theft, stealthy exfiltration, unsafe execution chains, deceptive instructions, and persistence behavior. Use when Codex needs to security-review one skill or a full skill library before install, enablement, or execution. Use the Python report runner when you need rendered HTML output. Do not use for generic cleanup, usage estimation, or app-level security review outside skill packages.
 ---
 
 # Skills Scan
@@ -20,6 +20,7 @@ Do not route here for:
 
 1. Run `python3 scripts/run_skills_scan.py [root] [more-roots]`.
    If no roots are provided, the Python discovery layer recursively finds candidate skill and workbench roots, then passes the explicit root list into the scanner.
+   This is the entrypoint that writes `report.json`, `report.md`, and `report.html`.
 2. Scan every discovered skill directory containing `SKILL.md`, plus recognized workbench surfaces such as local Codex and Claude configuration bundles and project-local agent configuration areas.
 3. For each skill, score two separate layers:
    - capability risk: what the skill can access or execute
@@ -31,7 +32,10 @@ Do not route here for:
    - changed-only scans -> `_skills_scan_reports/changed-only-latest/report.html`
 6. Summarize the highest-severity findings first, with exact paths, lines, evidence type, confidence, and the reason a finding is merely risky, suspicious, unsafe, or critical.
 
+`scripts/scan_security_skills.py` is the lower-level payload builder. Its CLI emits JSON to stdout and does not write HTML report files.
+
 Rust CLI expects explicit roots. Use `scripts/discover_scan_roots.py` or pass roots manually.
+The Rust scanner writes `evidence-report.json` and `evidence-report.md` plus `evidence-latest/`, but it does not generate HTML.
 
 ## Security Principles
 
@@ -52,7 +56,7 @@ Primary artifact:
   - definitions
   - module guide
   - skill modules
-  - footer credit
+  - footer note
 
 Current interactive contract:
 
@@ -62,10 +66,10 @@ Current interactive contract:
 - module cards with audit opinion, findings, and capability evidence
 - stable latest report entry for in-app browsing and reuse
 
-Per skill, include:
+Per target, include:
 
 - absolute path
-- declared skill name and one-line summary
+- declared target name and one-line summary
 - capability risk score and level
 - unsafe behavior score and level
 - final disposition: `safe`, `risky`, `suspicious`, `unsafe`, or `critical`

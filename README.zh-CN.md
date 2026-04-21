@@ -1,6 +1,6 @@
 # 中文说明
 
-`skills-scan` 是一个面向本地 skill 库和 AI 工作台配置面的安全审计工具，用来在安装、启用或执行之前先做一轮证据驱动的静态检查。
+`skills-scan` 是一个面向本地 skill 库和受支持 AI 工作台配置面的安全审计工具，用来在安装、启用或执行之前先做一轮证据驱动的静态检查。
 
 [English README](README.md) | [开发文档](docs/dev/README.md)
 
@@ -52,6 +52,8 @@
 python3 skills-scan/scripts/run_skills_scan.py --full-scan
 ```
 
+如果你的目标是生成 `report.json`、`report.md`、`report.html`，应该使用 `run_skills_scan.py`。底层的 `scan_security_skills.py` 只会把 JSON payload 输出到标准输出，不会写出 `report.html`。
+
 校验生成出来的 HTML 报告是否满足当前 UI 合约：
 
 ```bash
@@ -73,6 +75,8 @@ python3 skills-scan/scripts/run_pressure_eval.py
 - 按类型聚合的数据分析
 - 每个模块的审计意见卡片
 - 带路径、行号、证据类型和置信度的具体发现
+
+Rust 证据扫描器是另一条较底层的路径，它会写出 `evidence-report.json` 和 `evidence-report.md`，但不会生成 HTML 报告。
 
 这份报告的作用是帮助你排序审查优先级，不替代最终人工判断。
 
